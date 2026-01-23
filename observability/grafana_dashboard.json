@@ -1,0 +1,68 @@
+{
+  "title": "Shieldly Service Overview",
+  "timezone": "utc",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests",
+      "targets": [
+        {
+          "expr": "sum(rate(shieldly_http_requests_total[5m]))",
+          "legendFormat": "req/s"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Error Rate",
+      "targets": [
+        {
+          "expr": "sum(rate(shieldly_http_errors_total[5m])) / sum(rate(shieldly_http_requests_total[5m]))",
+          "legendFormat": "error_rate"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP p95 Latency",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(shieldly_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker Queue Depth",
+      "targets": [
+        {
+          "expr": "shieldly_worker_queue_depth",
+          "legendFormat": "queue_depth"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Scan Jobs",
+      "targets": [
+        {
+          "expr": "sum(rate(shieldly_scan_jobs_total[5m])) by (status)",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "API Key Expiring",
+      "targets": [
+        {
+          "expr": "shieldly_api_key_expiring",
+          "legendFormat": "expiring"
+        }
+      ]
+    }
+  ]
+}
